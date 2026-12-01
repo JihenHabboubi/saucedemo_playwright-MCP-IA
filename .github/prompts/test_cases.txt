@@ -1,0 +1,199 @@
+TC_ID: TC01
+Title: Verify login using credentials fetched dynamically from UI
+
+Preconditions:
+- Login page is accessible
+- Valid credentials are present in UI (pre-filled / stored / displayed)
+
+Steps:
+1. Navigate to login page
+2. Assert username field is visible
+3. Assert password field is visible
+4. Capture username value from UI
+5. Capture password value from UI
+6. Fill username field with captured value
+7. Fill password field with captured value
+8. Click on login button
+9. Assert user is redirected to "/inventory.html"
+10. Assert Products element is visible
+
+Expected Result:
+- User is logged in successfully
+- No error message is displayed
+
+TC_ID: TC02
+Title: Verify error message when username is empty
+
+Preconditions:
+- Login page is accessible
+
+Steps:
+1. Navigate to login page
+2. Assert username field is visible
+3. Assert password field is visible
+4. Leave username field empty
+5. Enter valid password in password field
+6. Click on login button
+7. Capture error message and assert on it
+
+Expected Result:
+- Error message is displayed: "Epic sadface: Username is required"
+- User is not logged in
+
+TC_ID: TC03
+Title: Verify error message when password is empty
+
+Preconditions:
+- Login page is accessible
+
+Steps:
+1. Navigate to login page 
+2. Assert username field is visible
+3. Assert password field is visible
+4. Enter valid username in username field
+5. Leave password field empty
+6. Click on login button
+7. Capture error message and assert on it
+
+Expected Result:
+- Error message is displayed: "Epic sadface: Password is required"
+- User is not logged in
+
+TC_ID: TC04
+Title: Verify error message for invalid username and password
+
+Preconditions:
+- Login page is accessible
+
+Steps:
+1. Navigate to login page
+2. Assert username field is visible
+3. Assert password field is visible
+4. Enter invalid username
+5. Enter invalid password
+6. Click on login button
+7. Capture error message and assert on it
+
+Expected Result:
+- Error message is displayed: 
+  "Epic sadface: Username and password do not match any user in this service"
+- User is not logged in
+
+TC_ID: TC05
+Title: Verify user can complete end-to-end purchase successfully
+
+Preconditions:
+- User is logged in successfully
+- Products page is loaded
+
+Steps:
+1. Assert products list is visible
+2. Add "Sauce Labs Backpack" to cart
+3. Add "Sauce Labs Bike Light" to cart
+4. Click on cart icon
+5. Assert selected products are displayed in cart
+6. Click on "Checkout" button
+7. Assert checkout information page is displayed
+8. Enter First Name
+9. Enter Last Name
+10. Enter Zip/Postal Code
+11. Click on "Continue"
+12. Assert overview page is displayed
+13. Validate item total, tax, and total price are correct
+14. Click on "Finish"
+15. Assert confirmation page is displayed
+16. Validate message: "Thank you for your order!"
+
+Expected Result:
+- Order is completed successfully
+- Confirmation page is displayed with correct message
+
+TC_ID: TC06
+Title: Verify user can remove product from cart
+
+Preconditions:
+- User is logged in
+- Product added to cart
+
+Steps:
+1. Navigate to cart page
+2. Assert product is displayed in cart
+3. Click on "Remove" button for the product
+4. Assert product is removed from cart
+5. Validate cart is updated
+
+Expected Result:
+- Product is removed successfully
+- Cart reflects correct state
+
+TC_ID: TC07
+Title: Verify validation when checkout information is incomplete
+
+Preconditions:
+- User has items in cart
+
+Steps:
+1. Navigate to cart
+2. Click on "Checkout"
+3. Leave all fields empty
+4. Click on "Continue"
+5. Capture error message
+
+Expected Result:
+- Error message is displayed
+- User cannot proceed to next step
+
+TC_ID: TC08
+Title: Verify correctness of price calculation in checkout overview
+
+Preconditions:
+- User has multiple items in cart
+
+Steps:
+1. Add multiple products to cart
+2. Navigate to checkout
+3. Enter valid user information
+4. Click "Continue"
+5. Capture item prices
+6. Capture item total
+7. Capture tax
+8. Capture final total
+9. Verify:
+   - Item total = sum of item prices
+   - Total = item total + tax
+
+Expected Result:
+- Price calculations are accurate
+- No mismatch in totals
+
+TC_ID: TC09
+Title: Verify user can continue shopping from cart
+
+Preconditions:
+- User has items in cart
+
+Steps:
+1. Navigate to cart page
+2. Click on "Continue Shopping"
+3. Assert user is redirected to products page
+4. Add another product
+5. Navigate back to cart
+6. Validate all items are present
+
+Expected Result:
+- User can continue shopping without losing cart items
+
+TC_ID: TC10
+Title: Verify user can cancel checkout and return to cart
+
+Preconditions:
+- User is on checkout information page
+
+Steps:
+1. Click on "Cancel"
+2. Assert user is redirected to cart page
+3. Validate cart items are still visible
+
+Expected Result:
+- Checkout is cancelled
+- Cart remains unchanged
